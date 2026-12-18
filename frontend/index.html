@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Es la interfaz visual con un formulario para crear/editar y 
+   una tabla para listar y eliminar los registros de -->
+
+  <title>CRUD - Solicitudes de Contacto</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #121212;
+      color: #f1f1f1;
+    }
+    h1 { font-size: 1.5rem; }
+    form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background: #1e1e1e;
+      color: #fff;
+    }
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #submit-btn { background: #2563eb; color: #fff; }
+    #cancel-btn { background: #4b5563; color: #fff; display: none; }
+    .edit-btn { background: #d97706; color: #fff; margin-right: 4px; }
+    .delete-btn { background: #dc2626; color: #fff; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #1e1e1e;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #333;
+      text-align: left;
+    }
+    th { background: #27272a; }
+    #status { margin-bottom: 12px; font-size: 0.9rem; color: #a1a1aa; }
+  </style>
+</head>
+<body>
+  <h1>Solicitudes de Contacto (CRUD)</h1>
+
+  <form id="contact-form">
+    <input type="hidden" id="contact-id" />
+    <input type="text" id="name" placeholder="Nombre" required />
+    <input type="email" id="email" placeholder="Correo electrónico" required />
+    <button type="submit" id="submit-btn">Agregar</button>
+    <button type="button" id="cancel-btn">Cancelar</button>
+  </form>
+
+  <div id="status"></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="contacts-body"></tbody>
+  </table>
+
+  <script src="app.js"></script>
+</body>
+</html>
